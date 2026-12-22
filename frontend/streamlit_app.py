@@ -36,6 +36,13 @@ REQUEST_TIMEOUT = 90
 _HTTP_SESSION = requests.Session()
 
 
+def _clean_error(status_code: int, raw_text: str) -> str:
+    stripped = (raw_text or "").strip()
+    if stripped.startswith("<!DOCTYPE") or stripped.startswith("<html"):
+        return f"HTTP {status_code}: Backend service is unavailable or restarting."
+    return f"HTTP {status_code}: {stripped[:240]}"
+
+
 def _api_get(path: str, params: dict[str, Any] | None = None) -> tuple[bool, Any]:
     try:
         resp = _HTTP_SESSION.get(f"{API_BASE_URL}{path}", params=params, timeout=REQUEST_TIMEOUT)
@@ -43,7 +50,7 @@ def _api_get(path: str, params: dict[str, Any] | None = None) -> tuple[bool, Any
             try:
                 detail = resp.json().get("detail", resp.text)
             except Exception:
-                detail = f"HTTP {resp.status_code}: {resp.text[:300]}"
+                detail = _clean_error(resp.status_code, resp.text)
             return False, detail
         return True, resp.json()
     except Exception as exc:
@@ -68,7 +75,7 @@ def _api_post(
             try:
                 detail = resp.json().get("detail", resp.text)
             except Exception:
-                detail = resp.text
+                detail = _clean_error(resp.status_code, resp.text)
             return False, detail
         return True, resp.json()
     except Exception as exc:
@@ -101,7 +108,7 @@ with st.sidebar:
         "Session ID", value=st.session_state["session_id"]
     ).strip() or f"sess_{uuid.uuid4().hex[:10]}"
 
-    if st.button("New Session", use_container_width=True):
+    if st.button("New Session", width="stretch"):
         st.session_state["session_id"] = f"sess_{uuid.uuid4().hex[:10]}"
         st.session_state["chat_messages"] = []
         st.rerun()
@@ -122,6 +129,17 @@ with st.sidebar:
     st.caption(f"Backend: `{API_BASE_URL}`")
 
 st.title("ATRAS Multi-Agent AI Exam Mentor")
+
+if not ok:
+    st.info(
+        "**Deployment Note:** This Streamlit Cloud frontend is live. "
+        "The full FastAPI backend (LangGraph + PyTorch/Sentence-Transformers + FAISS + "
+        "Cross-Encoder + FastMCP + MLflow) requires more RAM/compute than free-tier "
+        "cloud hosts provide — tried Render and Hugging Face Spaces, both of which "
+        "require a paid tier for this stack. "
+        "To run the complete live backend locally: `docker compose up --build` "
+        "or `uv run uvicorn app.main:app --host 0.0.0.0 --port 8000`."
+    )
 
 tab_mentor, tab_syllabus, tab_perf, tab_plan, tab_history = st.tabs(
     [
@@ -258,7 +276,7 @@ with tab_syllabus:
             f"**Total Chunks:** `{docs_payload['total_chunks']}`"
         )
         if docs_payload["documents"]:
-            st.dataframe(docs_payload["documents"], use_container_width=True)
+            st.dataframe(docs_payload["documents"], width="stretch")
         else:
             st.info("No syllabus PDFs uploaded yet.")
     else:
@@ -324,7 +342,7 @@ with tab_perf:
                 }
                 for subj, info in breakdown.items()
             ]
-            st.dataframe(rows, use_container_width=True)
+            st.dataframe(rows, width="stretch")
             st.bar_chart({r["Subject"]: r["Percentage"] for r in rows})
 
         st.write("**Weak Subjects:**", ", ".join(perf.get("weak_subjects", [])) or "None")
@@ -392,7 +410,7 @@ with tab_plan:
                     }
                 )
         if flat_rows:
-            st.dataframe(flat_rows, use_container_width=True)
+            st.dataframe(flat_rows, width="stretch")
 
 # ---------------------------------------------------------------------------
 # Tab 5: Conversation History
