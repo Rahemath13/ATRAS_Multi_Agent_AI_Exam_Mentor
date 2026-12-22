@@ -33,11 +33,12 @@ def _resolve_api_base_url() -> str:
 
 API_BASE_URL = _resolve_api_base_url()
 REQUEST_TIMEOUT = 90
+_HTTP_SESSION = requests.Session()
 
 
 def _api_get(path: str, params: dict[str, Any] | None = None) -> tuple[bool, Any]:
     try:
-        resp = requests.get(f"{API_BASE_URL}{path}", params=params, timeout=REQUEST_TIMEOUT)
+        resp = _HTTP_SESSION.get(f"{API_BASE_URL}{path}", params=params, timeout=REQUEST_TIMEOUT)
         if resp.status_code >= 400:
             try:
                 detail = resp.json().get("detail", resp.text)
@@ -56,7 +57,7 @@ def _api_post(
     data: dict[str, Any] | None = None,
 ) -> tuple[bool, Any]:
     try:
-        resp = requests.post(
+        resp = _HTTP_SESSION.post(
             f"{API_BASE_URL}{path}",
             json=json_payload,
             files=files,

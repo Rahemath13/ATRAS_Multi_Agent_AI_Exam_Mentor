@@ -125,7 +125,7 @@ def run_rag_agent(
             top_k=settings.retrieval_top_k,
             rerank_top_k=settings.rerank_top_k,
             method="hybrid_rrf",
-            use_reranker=True,
+            use_reranker=settings.use_reranker,
         )
         search_out["via_mcp"] = False
     else:
@@ -157,14 +157,24 @@ def run_rag_agent(
             },
         }
 
-    # Check if retrieved passages are empty or below minimum rerank score threshold
+    # Gate out-of-scope queries using cross-encoder logit (when enabled) or semantic cosine score
     has_rerank_scores = any(r.get("rerank_score") is not None for r in results)
     max_rerank = (
         max(float(r["rerank_score"]) for r in results if r.get("rerank_score") is not None)
         if has_rerank_scores
         else None
     )
-    if not results or (max_rerank is not None and max_rerank < settings.min_rerank_score):
+    max_semantic = max(
+        (float(r["semantic_score"]) for r in results if r.get("semantic_score") is not None),
+        default=None,
+    )
+    below_rerank_gate = max_rerank is not None and max_rerank < settings.min_rerank_score
+    below_semantic_gate = (
+        not has_rerank_scores
+        and max_semantic is not None
+        and max_semantic < settings.min_semantic_score
+    )
+    if not results or below_rerank_gate or below_semantic_gate:
         answer = (
             "I could not find sufficient information in the uploaded syllabus documents "
             "to answer this question accurately. Please rephrase with syllabus terms or "
@@ -213,7 +223,7 @@ def run_rag_agent(
         answer = _format_fallback_answer(results)
 
     total_ms = round((time.perf_counter() - total_start) * 1000.0, 2)
-    if log_mlflow:
+    if log_mlflow and settings.mlflow_enabled:
         log_rag_interaction(
             params={
                 "embedding_model": settings.embedding_model,

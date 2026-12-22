@@ -65,7 +65,7 @@ def search_syllabus(
             query=clean_query,
             rerank_top_k=bounded_k,
             method=method,
-            use_reranker=True,
+            use_reranker=get_settings().use_reranker,
         )
     except Exception as exc:
         logger.exception("MCP search_syllabus failed: %s", exc)

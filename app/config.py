@@ -41,11 +41,13 @@ class Settings(BaseSettings):
     # RAG Settings
     embedding_model: str = "all-MiniLM-L6-v2"
     reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    use_reranker: bool = True
     chunk_size: int = Field(default=800, ge=100, le=4000)
     chunk_overlap: int = Field(default=150, ge=0, le=1000)
     retrieval_top_k: int = Field(default=12, ge=3, le=50)
     rerank_top_k: int = Field(default=4, ge=1, le=15)
     min_rerank_score: float = -2.0
+    min_semantic_score: float = 0.25
     max_upload_size_mb: int = Field(default=20, ge=1, le=100)
 
     # Performance Thresholds (percentage)

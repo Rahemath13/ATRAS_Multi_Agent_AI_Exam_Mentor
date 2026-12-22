@@ -4,7 +4,14 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     UV_SYSTEM_PYTHON=1 \
     UV_LINK_MODE=copy \
-    HF_HOME=/app/artifacts/hf_cache
+    HF_HOME=/app/artifacts/hf_cache \
+    OMP_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    TOKENIZERS_PARALLELISM=false \
+    USE_RERANKER=false \
+    MLFLOW_ENABLED=false \
+    ENABLE_MCP=false
 
 WORKDIR /app
 
@@ -28,6 +35,9 @@ COPY frontend ./frontend
 COPY evaluation ./evaluation
 COPY data/syllabus ./data/syllabus
 COPY artifacts/faiss_index ./artifacts/faiss_index
+
+# Pre-download embedding model into image so first /chat is fast and never times out
+RUN uv run --no-dev python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2')"
 
 EXPOSE 8000
 

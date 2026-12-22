@@ -46,7 +46,11 @@ def syllabus_search_tool(query: str, top_k: int = 4) -> dict[str, Any]:
         mcp_result["via_mcp"] = True
         return mcp_result
 
-    direct = get_rag_service().search(query=query, rerank_top_k=top_k, use_reranker=True)
+    direct = get_rag_service().search(
+        query=query,
+        rerank_top_k=top_k,
+        use_reranker=get_settings().use_reranker,
+    )
     direct["via_mcp"] = False
     return direct
 
