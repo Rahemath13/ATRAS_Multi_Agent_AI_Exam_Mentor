@@ -9,16 +9,41 @@ from typing import Any
 
 import requests
 import streamlit as st
+from dotenv import load_dotenv
 
-API_BASE_URL = os.getenv("API_BASE_URL", "http://localhost:8000").rstrip("/")
-REQUEST_TIMEOUT = 60
+load_dotenv()
+
+
+def _resolve_api_base_url() -> str:
+    """Resolve backend URL from environment/.env, Streamlit secrets, or localhost."""
+    for key in ("API_BASE_URL", "BACKEND_URL"):
+        env_url = os.getenv(key, "").strip()
+        if env_url:
+            return env_url.rstrip("/")
+    try:
+        for key in ("API_BASE_URL", "BACKEND_URL"):
+            secret_url = str(st.secrets.get(key, "")).strip()
+            if secret_url:
+                return secret_url.rstrip("/")
+    except Exception:
+        # No secrets.toml configured locally
+        pass
+    return "http://localhost:8000"
+
+
+API_BASE_URL = _resolve_api_base_url()
+REQUEST_TIMEOUT = 90
 
 
 def _api_get(path: str, params: dict[str, Any] | None = None) -> tuple[bool, Any]:
     try:
         resp = requests.get(f"{API_BASE_URL}{path}", params=params, timeout=REQUEST_TIMEOUT)
         if resp.status_code >= 400:
-            return False, resp.json().get("detail", resp.text)
+            try:
+                detail = resp.json().get("detail", resp.text)
+            except Exception:
+                detail = f"HTTP {resp.status_code}: {resp.text[:300]}"
+            return False, detail
         return True, resp.json()
     except Exception as exc:
         return False, f"Backend unreachable ({API_BASE_URL}): {exc}"
