@@ -11,5 +11,4 @@ artifacts/*.db-wal
 artifacts/mlruns
 mlruns
 mlartifacts
-data/syllabus/*.pdf
 

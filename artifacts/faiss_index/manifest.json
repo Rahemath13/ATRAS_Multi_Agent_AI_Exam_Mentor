@@ -1,0 +1,11 @@
+{
+  "embedding_model": "all-MiniLM-L6-v2",
+  "chunk_count": 355,
+  "dimension": 384,
+  "sources": [
+    "R25B.TECH.CSECourseStructure.pdf",
+    "R25B.Tech.AcademicRegulationsV2.pdf",
+    "R25B.Tech.CSEIIIYearSyllabusV2.pdf"
+  ],
+  "updated_at": "2026-12-22T10:03:31.752040+00:00"
+}

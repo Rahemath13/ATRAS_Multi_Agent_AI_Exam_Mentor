@@ -19,9 +19,7 @@ wheels/
 *.pem
 *.key
 
-# Local runtime artifacts & databases
-artifacts/faiss_index/*
-!artifacts/faiss_index/.gitkeep
+# Local runtime artifacts & databases (keep pre-built FAISS index for deployment)
 artifacts/*.db
 artifacts/*.db-shm
 artifacts/*.db-wal
@@ -31,9 +29,7 @@ mlartifacts/
 *.sqlite
 *.sqlite3
 
-# Uploaded syllabus PDFs (keep directory placeholder)
-data/syllabus/*
-!data/syllabus/.gitkeep
+# Official syllabus PDFs and FAISS index are tracked for pre-indexed deployment
 
 # IDE / OS
 .vscode/

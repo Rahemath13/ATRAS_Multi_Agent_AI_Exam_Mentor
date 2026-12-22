@@ -21,13 +21,13 @@ COPY --from=ghcr.io/astral-sh/uv:0.8.4 /uv /usr/local/bin/uv
 COPY pyproject.toml uv.lock README.md ./
 RUN uv sync --frozen --no-dev --no-cache
 
-# Copy application source
+# Copy application source, official syllabus PDFs, and pre-built FAISS index
 COPY app ./app
 COPY mcp_server ./mcp_server
 COPY frontend ./frontend
 COPY evaluation ./evaluation
-COPY data/syllabus/.gitkeep ./data/syllabus/.gitkeep
-COPY artifacts/faiss_index/.gitkeep ./artifacts/faiss_index/.gitkeep
+COPY data/syllabus ./data/syllabus
+COPY artifacts/faiss_index ./artifacts/faiss_index
 
 EXPOSE 8000
 
