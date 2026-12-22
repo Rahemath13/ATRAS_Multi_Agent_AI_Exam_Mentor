@@ -1,0 +1,54 @@
+{
+  "semantic_rerank_False": {
+    "metrics": {
+      "precision_at_4": 0.325,
+      "recall_at_4": 0.95,
+      "mrr": 0.85,
+      "grounded_hit_rate": 1.0,
+      "unanswerable_refusal_rate": 1.0,
+      "avg_retrieval_latency_ms": 1019.1183,
+      "avg_rerank_latency_ms": 0.0,
+      "avg_total_latency_ms": 1019.1592
+    },
+    "mlflow_run_id": "fd8fb232b7c6483e97f2e44b1db186b3"
+  },
+  "bm25_rerank_False": {
+    "metrics": {
+      "precision_at_4": 0.35,
+      "recall_at_4": 0.85,
+      "mrr": 0.85,
+      "grounded_hit_rate": 0.9,
+      "unanswerable_refusal_rate": 1.0,
+      "avg_retrieval_latency_ms": 1.5575,
+      "avg_rerank_latency_ms": 0.0,
+      "avg_total_latency_ms": 1.5867
+    },
+    "mlflow_run_id": "8f2d4fffa52c49fba89bc9481619238f"
+  },
+  "hybrid_rrf_rerank_False": {
+    "metrics": {
+      "precision_at_4": 0.35,
+      "recall_at_4": 0.95,
+      "mrr": 0.925,
+      "grounded_hit_rate": 1.0,
+      "unanswerable_refusal_rate": 1.0,
+      "avg_retrieval_latency_ms": 12.985,
+      "avg_rerank_latency_ms": 0.0,
+      "avg_total_latency_ms": 13.0192
+    },
+    "mlflow_run_id": "acbafdb1c0c341a1a5bb03684536de2a"
+  },
+  "hybrid_rrf_rerank_True": {
+    "metrics": {
+      "precision_at_4": 0.35,
+      "recall_at_4": 0.95,
+      "mrr": 1.0,
+      "grounded_hit_rate": 1.0,
+      "unanswerable_refusal_rate": 1.0,
+      "avg_retrieval_latency_ms": 18.0725,
+      "avg_rerank_latency_ms": 1619.1683,
+      "avg_total_latency_ms": 1637.3092
+    },
+    "mlflow_run_id": "80d50d6d37c145d08d960f46bdf869b9"
+  }
+}

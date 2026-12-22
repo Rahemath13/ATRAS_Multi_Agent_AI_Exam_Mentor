@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "description": "Manually verified evaluation dataset grounded in official JNTUH R-25 B.Tech. CSE PDFs placed in data/syllabus/.",
+    "is_template": false,
+    "top_k": 4,
+    "documents": [
+      "R25B.Tech.AcademicRegulationsV2.pdf",
+      "R25B.TECH.CSECourseStructure.pdf",
+      "R25B.Tech.CSEIIIYearSyllabusV2.pdf"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What are the minimum marks required in SEE and CIE plus SEE combined to earn credits in a course?",
+      "expected_keywords": ["35%", "21 marks", "60", "40%", "CIE", "SEE"],
+      "expected_source": "R25B.Tech.AcademicRegulationsV2.pdf",
+      "expected_pages": [5],
+      "answerable": true
+    },
+    {
+      "id": "q2",
+      "question": "What is the 10-point grading system mapping between percentage of marks, letter grade, and grade points?",
+      "expected_keywords": ["10-point", "Letter Grade", "Grade Points", "O (Outstanding)", "90"],
+      "expected_source": "R25B.Tech.AcademicRegulationsV2.pdf",
+      "expected_pages": [9],
+      "answerable": true
+    },
+    {
+      "id": "q3",
+      "question": "How is MOOCs marks scaling handled between internal and external evaluations?",
+      "expected_keywords": ["MOOCs", "40", "60", "internal", "external"],
+      "expected_source": "R25B.Tech.AcademicRegulationsV2.pdf",
+      "expected_pages": [4],
+      "answerable": true
+    },
+    {
+      "id": "q4",
+      "question": "How many credits are used for CGPA calculation and how is SGPA illustrated?",
+      "expected_keywords": ["160 credits", "SGPA", "CGPA"],
+      "expected_source": "R25B.Tech.AcademicRegulationsV2.pdf",
+      "expected_pages": [10],
+      "answerable": true
+    },
+    {
+      "id": "q5",
+      "question": "What is the credit allocation for lecture, tutorial, laboratory practical, and project sessions per week?",
+      "expected_keywords": ["credit", "lecture", "Laboratory", "Project"],
+      "expected_source": "R25B.Tech.AcademicRegulationsV2.pdf",
+      "expected_pages": [2],
+      "answerable": true
+    },
+    {
+      "id": "q6",
+      "question": "What are the prerequisites and course objectives for CS402PC Operating Systems?",
+      "expected_keywords": ["CS402PC", "OPERATING SYSTEMS", "processes", "deadlocks"],
+      "expected_source": "R25B.Tech.CSEIIIYearSyllabusV2.pdf",
+      "expected_pages": [57],
+      "answerable": true
+    },
+    {
+      "id": "q7",
+      "question": "What topics are covered in CS404PC Computer Networks and what are its prerequisites?",
+      "expected_keywords": ["CS404PC", "COMPUTER NETWORKS", "ISO-OSI", "TCP/IP"],
+      "expected_source": "R25B.Tech.CSEIIIYearSyllabusV2.pdf",
+      "expected_pages": [61, 62],
+      "answerable": true
+    },
+    {
+      "id": "q8",
+      "question": "What are the course objectives and Unit I topics for CS405PC Machine Learning?",
+      "expected_keywords": ["CS405PC", "MACHINE LEARNING", "Supervised", "Unsupervised"],
+      "expected_source": "R25B.Tech.CSEIIIYearSyllabusV2.pdf",
+      "expected_pages": [63],
+      "answerable": true
+    },
+    {
+      "id": "q9",
+      "question": "What error detection techniques such as CRC and Hamming code are in the Computer Networks link layer unit?",
+      "expected_keywords": ["CRC", "Hamming code", "Parity", "Link Layer"],
+      "expected_source": "R25B.Tech.CSEIIIYearSyllabusV2.pdf",
+      "expected_pages": [62],
+      "answerable": true
+    },
+    {
+      "id": "q10",
+      "question": "Which courses are offered in B.Tech CSE II Year II Semester?",
+      "expected_keywords": ["II YEAR II SEMESTER", "Operating Systems", "Computer oriented Statistical Methods"],
+      "expected_source": "R25B.TECH.CSECourseStructure.pdf",
+      "expected_pages": [2],
+      "answerable": true
+    },
+    {
+      "id": "q11",
+      "question": "What is the recipe for baking a chocolate souffle with vanilla ice cream?",
+      "expected_keywords": [],
+      "expected_source": null,
+      "expected_pages": [],
+      "answerable": false
+    },
+    {
+      "id": "q12",
+      "question": "Who won the 2024 FIFA Club World Cup final match and what was the score?",
+      "expected_keywords": [],
+      "expected_source": null,
+      "expected_pages": [],
+      "answerable": false
+    }
+  ]
+}

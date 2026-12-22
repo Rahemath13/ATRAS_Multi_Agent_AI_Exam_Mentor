@@ -1,0 +1,450 @@
+{
+  "params": {
+    "embedding_model": "all-MiniLM-L6-v2",
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "retrieval_method": "hybrid_rrf",
+    "chunk_size": 800,
+    "chunk_overlap": 150,
+    "retrieval_top_k": 12,
+    "rerank_top_k": 4,
+    "indexed_chunks": 355
+  },
+  "metrics": {
+    "precision_at_4": 0.35,
+    "recall_at_4": 0.95,
+    "mrr": 1.0,
+    "grounded_hit_rate": 1.0,
+    "unanswerable_refusal_rate": 1.0,
+    "avg_retrieval_latency_ms": 18.5517,
+    "avg_rerank_latency_ms": 764.7625,
+    "avg_total_latency_ms": 783.375
+  },
+  "results": [
+    {
+      "id": "q1",
+      "question": "What are the minimum marks required in SEE and CIE plus SEE combined to earn credits in a course?",
+      "answerable": true,
+      "precision_at_4": 0.75,
+      "recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieval_latency_ms": 31.68,
+      "rerank_latency_ms": 2590.4,
+      "total_latency_ms": 2622.14,
+      "citations": [
+        {
+          "source_filename": "R25B.Tech.AcademicRegulationsV2.pdf",
+          "page_number": 5,
+          "subject": "JNTUH R25 Academic Regulations",
+          "topic": "8.0 Criteria for Earning of Credits in a Course",
+          "score": 6.0382
+        },
+        {
+          "source_filename": "R25B.Tech.AcademicRegulationsV2.pdf",
+          "page_number": 5,
+          "subject": "JNTUH R25 Academic Regulations",
+          "topic": "9.2 Continuous Internal Evaluation (CIE)",
+          "score": 2.9016
+        },
+        {
+          "source_filename": "R25B.Tech.AcademicRegulationsV2.pdf",
+          "page_number": 5,
+          "subject": "JNTUH R25 Academic Regulations",
+          "topic": "9.0 Distribution of Marks and Evaluation",
+          "score": 1.8381
+        },
+        {
+          "source_filename": "R25B.Tech.AcademicRegulationsV2.pdf",
+          "page_number": 6,
+          "subject": "JNTUH R25 Academic Regulations",
+          "topic": "9.4.3 Duration of SEE",
+          "score": 0.9193
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "What is the 10-point grading system mapping between percentage of marks, letter grade, and grade points?",
+      "answerable": true,
+      "precision_at_4": 0.5,
+      "recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieval_latency_ms": 16.19,
+      "rerank_latency_ms": 590.81,
+      "total_latency_ms": 607.06,
+      "citations": [
+        {
+          "source_filename": "R25B.Tech.AcademicRegulationsV2.pdf",
+          "page_number": 9,
+          "subject": "JNTUH R25 Academic Regulations",
+          "topic": "10.0 Grading Procedure",
+          "score": 8.4011
+        },
+        {
+          "source_filename": "R25B.Tech.AcademicRegulationsV2.pdf",
+          "page_number": 8,
+          "subject": "JNTUH R25 Academic Regulations",
+          "topic": "10.0 Grading Procedure",
+          "score": 1.9088
+        },
+        {
+          "source_filename": "R25B.Tech.AcademicRegulationsV2.pdf",
+          "page_number": 9,
+          "subject": "JNTUH R25 Academic Regulations",
+          "topic": "10.0 Grading Procedure",
+          "score": 1.0381
+        },
+        {
+          "source_filename": "R25B.Tech.AcademicRegulationsV2.pdf",
+          "page_number": 10,
+          "subject": "JNTUH R25 Academic Regulations",
+          "topic": "10.0 Grading Procedure",
+          "score": 0.3435
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "How is MOOCs marks scaling handled between internal and external evaluations?",
+      "answerable": true,
+      "precision_at_4": 0.25,
+      "recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieval_latency_ms": 16.87,
+      "rerank_latency_ms": 606.24,
+      "total_latency_ms": 623.17,
+      "citations": [
+        {
+          "source_filename": "R25B.Tech.AcademicRegulationsV2.pdf",
+          "page_number": 4,
+          "subject": "JNTUH R25 Academic Regulations",
+          "topic": "5.13 Additional learning resources",
+          "score": 6.0064
+        },
+        {
+          "source_filename": "R25B.Tech.AcademicRegulationsV2.pdf",
+          "page_number": 8,
+          "subject": "JNTUH R25 Academic Regulations",
+          "topic": "9.8 UG Project Work",
+          "score": -0.1439
+        },
+        {
+          "source_filename": "R25B.Tech.AcademicRegulationsV2.pdf",
+          "page_number": 8,
+          "subject": "JNTUH R25 Academic Regulations",
+          "topic": "9.8 UG Project Work",
+          "score": -1.323
+        },
+        {
+          "source_filename": "R25B.Tech.AcademicRegulationsV2.pdf",
+          "page_number": 5,
+          "subject": "JNTUH R25 Academic Regulations",
+          "topic": "9.2 Continuous Internal Evaluation (CIE)",
+          "score": -2.0038
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "How many credits are used for CGPA calculation and how is SGPA illustrated?",
+      "answerable": true,
+      "precision_at_4": 0.5,
+      "recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieval_latency_ms": 17.54,
+      "rerank_latency_ms": 620.38,
+      "total_latency_ms": 637.97,
+      "citations": [
+        {
+          "source_filename": "R25B.Tech.AcademicRegulationsV2.pdf",
+          "page_number": 10,
+          "subject": "JNTUH R25 Academic Regulations",
+          "topic": "11.0 Declaration of Results and issue of Grade Memo",
+          "score": 5.0287
+        },
+        {
+          "source_filename": "R25B.Tech.AcademicRegulationsV2.pdf",
+          "page_number": 12,
+          "subject": "JNTUH R25 Academic Regulations",
+          "topic": "17.0 Award of Degree",
+          "score": 4.5288
+        },
+        {
+          "source_filename": "R25B.Tech.AcademicRegulationsV2.pdf",
+          "page_number": 9,
+          "subject": "JNTUH R25 Academic Regulations",
+          "topic": "10.0 Grading Procedure",
+          "score": 4.1732
+        },
+        {
+          "source_filename": "R25B.Tech.AcademicRegulationsV2.pdf",
+          "page_number": 10,
+          "subject": "JNTUH R25 Academic Regulations",
+          "topic": "10.0 Grading Procedure",
+          "score": 3.4875
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": "What is the credit allocation for lecture, tutorial, laboratory practical, and project sessions per week?",
+      "answerable": true,
+      "precision_at_4": 0.25,
+      "recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieval_latency_ms": 25.38,
+      "rerank_latency_ms": 567.38,
+      "total_latency_ms": 592.84,
+      "citations": [
+        {
+          "source_filename": "R25B.Tech.AcademicRegulationsV2.pdf",
+          "page_number": 2,
+          "subject": "JNTUH R25 Academic Regulations",
+          "topic": "3.2.3 Subject Course Classification",
+          "score": 7.3741
+        },
+        {
+          "source_filename": "R25B.Tech.AcademicRegulationsV2.pdf",
+          "page_number": 7,
+          "subject": "JNTUH R25 Academic Regulations",
+          "topic": "9.4.3 Duration of SEE",
+          "score": -2.4772
+        },
+        {
+          "source_filename": "R25B.Tech.AcademicRegulationsV2.pdf",
+          "page_number": 1,
+          "subject": "JNTUH R25 Academic Regulations",
+          "topic": "3.2.2 Credit Courses",
+          "score": -2.5411
+        },
+        {
+          "source_filename": "R25B.Tech.AcademicRegulationsV2.pdf",
+          "page_number": 1,
+          "subject": "JNTUH R25 Academic Regulations",
+          "topic": "3.2.1 Semester Scheme",
+          "score": -3.7119
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "question": "What are the prerequisites and course objectives for CS402PC Operating Systems?",
+      "answerable": true,
+      "precision_at_4": 0.25,
+      "recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieval_latency_ms": 17.11,
+      "rerank_latency_ms": 673.42,
+      "total_latency_ms": 690.59,
+      "citations": [
+        {
+          "source_filename": "R25B.Tech.CSEIIIYearSyllabusV2.pdf",
+          "page_number": 57,
+          "subject": "JNTUH R25 CSE Syllabus",
+          "topic": "CS402PC: OPERATING SYSTEMS",
+          "score": 8.6051
+        },
+        {
+          "source_filename": "R25B.Tech.CSEIIIYearSyllabusV2.pdf",
+          "page_number": 67,
+          "subject": "JNTUH R25 CSE Syllabus",
+          "topic": "CS407PC: OPERATING SYSTEMS LAB",
+          "score": 8.3023
+        },
+        {
+          "source_filename": "R25B.Tech.CSEIIIYearSyllabusV2.pdf",
+          "page_number": 39,
+          "subject": "JNTUH R25 CSE Syllabus",
+          "topic": "CS302PC: COMPUTER ORGANIZATION AND ARCHITECTURE",
+          "score": 4.6869
+        },
+        {
+          "source_filename": "R25B.Tech.CSEIIIYearSyllabusV2.pdf",
+          "page_number": 45,
+          "subject": "JNTUH R25 CSE Syllabus",
+          "topic": "CS305PC: DATABASE MANAGEMENT SYSTEMS",
+          "score": 3.9565
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "question": "What topics are covered in CS404PC Computer Networks and what are its prerequisites?",
+      "answerable": true,
+      "precision_at_4": 0.25,
+      "recall_at_4": 0.5,
+      "reciprocal_rank": 1.0,
+      "retrieval_latency_ms": 13.58,
+      "rerank_latency_ms": 611.73,
+      "total_latency_ms": 625.36,
+      "citations": [
+        {
+          "source_filename": "R25B.Tech.CSEIIIYearSyllabusV2.pdf",
+          "page_number": 61,
+          "subject": "JNTUH R25 CSE Syllabus",
+          "topic": "CS404PC: COMPUTER NETWORKS",
+          "score": 4.431
+        },
+        {
+          "source_filename": "R25B.Tech.CSEIIIYearSyllabusV2.pdf",
+          "page_number": 39,
+          "subject": "JNTUH R25 CSE Syllabus",
+          "topic": "CS302PC: COMPUTER ORGANIZATION AND ARCHITECTURE",
+          "score": 2.2071
+        },
+        {
+          "source_filename": "R25B.Tech.CSEIIIYearSyllabusV2.pdf",
+          "page_number": 68,
+          "subject": "JNTUH R25 CSE Syllabus",
+          "topic": "CS408PC: COMPUTER NETWORKS LAB",
+          "score": -0.8894
+        },
+        {
+          "source_filename": "R25B.Tech.CSEIIIYearSyllabusV2.pdf",
+          "page_number": 2,
+          "subject": "JNTUH R25 CSE Syllabus",
+          "topic": null,
+          "score": -0.9722
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "question": "What are the course objectives and Unit I topics for CS405PC Machine Learning?",
+      "answerable": true,
+      "precision_at_4": 0.25,
+      "recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieval_latency_ms": 16.95,
+      "rerank_latency_ms": 675.26,
+      "total_latency_ms": 692.27,
+      "citations": [
+        {
+          "source_filename": "R25B.Tech.CSEIIIYearSyllabusV2.pdf",
+          "page_number": 63,
+          "subject": "JNTUH R25 CSE Syllabus",
+          "topic": "CS405PC: MACHINE LEARNING",
+          "score": 7.2078
+        },
+        {
+          "source_filename": "R25B.Tech.CSEIIIYearSyllabusV2.pdf",
+          "page_number": 69,
+          "subject": "JNTUH R25 CSE Syllabus",
+          "topic": "CS409PC: MACHINE LEARNING LAB",
+          "score": 5.0373
+        },
+        {
+          "source_filename": "R25B.Tech.CSEIIIYearSyllabusV2.pdf",
+          "page_number": 2,
+          "subject": "JNTUH R25 CSE Syllabus",
+          "topic": null,
+          "score": 2.4036
+        },
+        {
+          "source_filename": "R25B.Tech.CSEIIIYearSyllabusV2.pdf",
+          "page_number": 39,
+          "subject": "JNTUH R25 CSE Syllabus",
+          "topic": "CS302PC: COMPUTER ORGANIZATION AND ARCHITECTURE",
+          "score": 1.9171
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "question": "What error detection techniques such as CRC and Hamming code are in the Computer Networks link layer unit?",
+      "answerable": true,
+      "precision_at_4": 0.25,
+      "recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieval_latency_ms": 22.34,
+      "rerank_latency_ms": 540.73,
+      "total_latency_ms": 563.13,
+      "citations": [
+        {
+          "source_filename": "R25B.Tech.CSEIIIYearSyllabusV2.pdf",
+          "page_number": 62,
+          "subject": "JNTUH R25 CSE Syllabus",
+          "topic": "UNIT - V",
+          "score": 6.5718
+        },
+        {
+          "source_filename": "R25B.Tech.CSEIIIYearSyllabusV2.pdf",
+          "page_number": 68,
+          "subject": "JNTUH R25 CSE Syllabus",
+          "topic": "CS408PC: COMPUTER NETWORKS LAB",
+          "score": 1.0786
+        },
+        {
+          "source_filename": "R25B.Tech.CSEIIIYearSyllabusV2.pdf",
+          "page_number": 68,
+          "subject": "JNTUH R25 CSE Syllabus",
+          "topic": "CS408PC: COMPUTER NETWORKS LAB",
+          "score": 0.7467
+        },
+        {
+          "source_filename": "R25B.Tech.CSEIIIYearSyllabusV2.pdf",
+          "page_number": 61,
+          "subject": "JNTUH R25 CSE Syllabus",
+          "topic": "UNIT-II",
+          "score": -4.5457
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": "Which courses are offered in B.Tech CSE II Year II Semester?",
+      "answerable": true,
+      "precision_at_4": 0.25,
+      "recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieval_latency_ms": 12.49,
+      "rerank_latency_ms": 586.53,
+      "total_latency_ms": 599.07,
+      "citations": [
+        {
+          "source_filename": "R25B.TECH.CSECourseStructure.pdf",
+          "page_number": 2,
+          "subject": "JNTUH R25 CSE Course Structure",
+          "topic": null,
+          "score": 6.686
+        },
+        {
+          "source_filename": "R25B.Tech.AcademicRegulationsV2.pdf",
+          "page_number": 17,
+          "subject": "JNTUH R25 Academic Regulations",
+          "topic": "26.0 Scope",
+          "score": 5.3861
+        },
+        {
+          "source_filename": "R25B.Tech.AcademicRegulationsV2.pdf",
+          "page_number": 11,
+          "subject": "JNTUH R25 Academic Regulations",
+          "topic": "14.0 Promotion Rules",
+          "score": 5.1948
+        },
+        {
+          "source_filename": "R25B.Tech.AcademicRegulationsV2.pdf",
+          "page_number": 13,
+          "subject": "JNTUH R25 Academic Regulations",
+          "topic": "21.0 Multiple Entry Multiple Exit Scheme (MEME)",
+          "score": 4.3314
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "question": "What is the recipe for baking a chocolate souffle with vanilla ice cream?",
+      "answerable": false,
+      "refused_properly": true,
+      "max_rerank_score": -11.0033,
+      "total_latency_ms": 603.26
+    },
+    {
+      "id": "q12",
+      "question": "Who won the 2024 FIFA Club World Cup final match and what was the score?",
+      "answerable": false,
+      "refused_properly": true,
+      "max_rerank_score": -10.7406,
+      "total_latency_ms": 543.64
+    }
+  ]
+}

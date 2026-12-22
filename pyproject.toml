@@ -1,0 +1,64 @@
+[project]
+name = "atras-multi-agent-ai-exam-mentor"
+version = "0.1.0"
+description = "Multi-Agent AI Exam Mentor using LangGraph, Hybrid RAG, FastMCP, FastAPI, Streamlit, and MLflow."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    # Multi-agent orchestration & LLM
+    "langgraph>=0.3.0",
+    "langgraph-checkpoint-sqlite>=2.0.0",
+    "langchain-core>=0.3.0",
+    "langchain-groq>=0.3.0",
+    "langchain-text-splitters>=0.3.0",
+    # RAG, embeddings, search & reranking
+    "pymupdf>=1.24.0",
+    "sentence-transformers>=3.3.0",
+    "faiss-cpu>=1.9.0",
+    "rank-bm25>=0.2.2",
+    "numpy>=1.26.0,<3.0.0",
+    # Backend & database
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "python-multipart>=0.0.12",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "sqlalchemy>=2.0.35",
+    # MCP server & client
+    "fastmcp>=2.0.0",
+    "mcp>=1.2.0",
+    # Frontend & HTTP client
+    "streamlit>=1.40.0",
+    "requests>=2.32.0",
+    # MLOps
+    "mlflow>=2.18.0",
+    # Utilities
+    "python-dotenv>=1.0.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "httpx>=0.27.0",
+    "ruff>=0.8.0",
+]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

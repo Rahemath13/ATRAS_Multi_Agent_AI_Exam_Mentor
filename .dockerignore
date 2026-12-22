@@ -1,0 +1,15 @@
+.git
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.env
+artifacts/*.db
+artifacts/*.db-shm
+artifacts/*.db-wal
+artifacts/mlruns
+mlruns
+mlartifacts
+data/syllabus/*.pdf
+

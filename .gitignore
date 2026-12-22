@@ -1,0 +1,42 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+*.pyo
+*.pyd
+build/
+dist/
+wheels/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+
+# Environment & secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Local runtime artifacts & databases
+artifacts/faiss_index/*
+!artifacts/faiss_index/.gitkeep
+artifacts/*.db
+artifacts/*.db-shm
+artifacts/*.db-wal
+artifacts/mlruns/
+mlruns/
+mlartifacts/
+*.sqlite
+*.sqlite3
+
+# Uploaded syllabus PDFs (keep directory placeholder)
+data/syllabus/*
+!data/syllabus/.gitkeep
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
