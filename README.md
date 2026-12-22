@@ -1,3 +1,13 @@
+---
+title: ATRAS Multi-Agent AI Exam Mentor
+emoji: 🎓
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # ATRAS Multi-Agent AI Exam Mentor
 
 An explainable, modular multi-agent examination preparation platform built with **LangGraph**, **Hybrid RAG (FAISS + BM25 + RRF + Cross-Encoder Reranking)**, **Groq LLM**, **FastMCP**, **FastAPI**, **Streamlit**, **SQLite/SQLAlchemy**, **MLflow**, **Docker**, and **GitHub Actions CI**.

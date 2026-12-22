@@ -29,9 +29,9 @@ def extract_scores_from_text(text: str) -> dict[str, float]:
 
     for match in _PAIR_RE.finditer(text):
         subj = match.group(1).strip(" ,;.-")
-        # Strip leading connector words
+        # Strip repeated leading filler/connector words (e.g. "Analyze my marks Python")
         subj = re.sub(
-            r"^(?:and|my|marks|scores|in|for|got|scored|are)\s+",
+            r"^(?:(?:analyze|analyse|check|evaluate|calculate|review|please|and|my|marks|scores|score|in|for|got|scored|are|of|with|the)\s+)+",
             "",
             subj,
             flags=re.IGNORECASE,

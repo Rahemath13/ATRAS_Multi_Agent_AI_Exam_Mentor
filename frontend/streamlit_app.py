@@ -3,13 +3,21 @@
 from __future__ import annotations
 
 import os
+import sys
 import uuid
 from datetime import date, timedelta
+from pathlib import Path
 from typing import Any
 
 import requests
 import streamlit as st
 from dotenv import load_dotenv
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from frontend import embedded_engine
 
 load_dotenv()
 
@@ -116,29 +124,30 @@ with st.sidebar:
     st.divider()
     st.subheader("Backend Status")
     ok, health = _api_get("/health")
+    use_embedded = not ok
     if ok:
-        st.success("API Online")
+        st.success("API Online (FastAPI)")
         st.write(f"- RAG Indexed: `{health['rag_indexed']}` ({health['indexed_chunks']} chunks)")
         st.write(f"- Groq LLM Ready: `{health['llm_configured']}`")
         st.write(f"- MCP Enabled: `{health['mcp_enabled']}`")
         st.write(f"- MLflow Enabled: `{health['mlflow_enabled']}`")
+        st.caption(f"Backend: `{API_BASE_URL}`")
     else:
-        st.error("API Offline")
-        st.caption(str(health))
-
-    st.caption(f"Backend: `{API_BASE_URL}`")
+        health = embedded_engine.get_embedded_health()
+        st.success("Live Mode (Embedded Engine)")
+        st.write(f"- RAG Indexed: `{health['rag_indexed']}` ({health['indexed_chunks']} chunks)")
+        st.write(f"- Groq LLM Ready: `{health['llm_configured']}`")
+        st.caption("External FastAPI offline — running in-process on Streamlit Cloud.")
 
 st.title("ATRAS Multi-Agent AI Exam Mentor")
 
-if not ok:
+if use_embedded:
     st.info(
-        "**Deployment Note:** This Streamlit Cloud frontend is live. "
-        "The full FastAPI backend (LangGraph + PyTorch/Sentence-Transformers + FAISS + "
-        "Cross-Encoder + FastMCP + MLflow) requires more RAM/compute than free-tier "
-        "cloud hosts provide — tried Render and Hugging Face Spaces, both of which "
-        "require a paid tier for this stack. "
-        "To run the complete live backend locally: `docker compose up --build` "
-        "or `uv run uvicorn app.main:app --host 0.0.0.0 --port 8000`."
+        "**Live Demo Mode:** Running directly inside Streamlit Cloud using the "
+        "3 pre-indexed official JNTUH R-25 PDFs (`355` chunks), BM25 retrieval, "
+        "deterministic performance analytics, and validated study planner "
+        "(full FastAPI + FAISS + Cross-Encoder + FastMCP + MLflow stack runs locally via "
+        "`docker compose up --build`)."
     )
 
 tab_mentor, tab_syllabus, tab_perf, tab_plan, tab_history = st.tabs(
@@ -194,15 +203,25 @@ with tab_mentor:
 
         with st.chat_message("assistant"):
             with st.spinner("Coordinating agents..."):
-                ok, result = _api_post(
-                    "/chat",
-                    json_payload={
-                        "student_id": st.session_state["student_id"],
-                        "session_id": st.session_state["session_id"],
-                        "message": prompt,
-                    },
-                )
-            if ok:
+                if use_embedded:
+                    ok_chat = True
+                    result = embedded_engine.run_embedded_chat(
+                        student_id=st.session_state["student_id"],
+                        session_id=st.session_state["session_id"],
+                        message=prompt,
+                        history=st.session_state["chat_messages"][:-1],
+                        last_performance=st.session_state.get("last_performance"),
+                    )
+                else:
+                    ok_chat, result = _api_post(
+                        "/chat",
+                        json_payload={
+                            "student_id": st.session_state["student_id"],
+                            "session_id": st.session_state["session_id"],
+                            "message": prompt,
+                        },
+                    )
+            if ok_chat:
                 answer = result.get("answer", "")
                 st.markdown(answer)
                 meta = {
@@ -269,7 +288,10 @@ with tab_syllabus:
 
     st.divider()
     st.subheader("Indexed Syllabus Documents")
-    ok_docs, docs_payload = _api_get("/syllabus")
+    if use_embedded:
+        ok_docs, docs_payload = True, embedded_engine.list_embedded_syllabus()
+    else:
+        ok_docs, docs_payload = _api_get("/syllabus")
     if ok_docs:
         st.write(
             f"**Index Ready:** `{docs_payload['indexed']}` | "
@@ -310,17 +332,25 @@ with tab_perf:
         if extra_subject.strip():
             scores[extra_subject.strip()] = extra_score
 
-        ok, res = _api_post(
-            "/performance/analyze",
-            json_payload={
-                "student_id": st.session_state["student_id"],
-                "scores": scores,
-                "max_score": 100.0,
-            },
-        )
-        if ok:
+        if use_embedded:
+            ok_perf = True
+            res = embedded_engine.run_embedded_performance(
+                student_id=st.session_state["student_id"],
+                scores=scores,
+                max_score=100.0,
+            )
+        else:
+            ok_perf, res = _api_post(
+                "/performance/analyze",
+                json_payload={
+                    "student_id": st.session_state["student_id"],
+                    "scores": scores,
+                    "max_score": 100.0,
+                },
+            )
+        if ok_perf:
             st.session_state["last_performance"] = res
-            st.success("Performance analysis saved to SQLite.")
+            st.success("Performance analysis completed.")
         else:
             st.error(f"Analysis failed: {res}")
 
@@ -373,18 +403,31 @@ with tab_plan:
 
     if st.button("Generate Study Plan", type="primary"):
         weak_list = [s.strip() for s in weak_text.split(",") if s.strip()] or None
-        ok, plan = _api_post(
-            "/study-plan/generate",
-            json_payload={
-                "student_id": st.session_state["student_id"],
-                "exam_date": exam_date.isoformat(),
-                "daily_hours": float(daily_hours),
-                "weak_subjects": weak_list,
-            },
-        )
-        if ok:
+        if use_embedded:
+            ok_plan = True
+            last_perf = st.session_state.get("last_performance") or {}
+            breakdown = last_perf.get("subject_breakdown") or {}
+            plan = embedded_engine.run_embedded_study_plan(
+                student_id=st.session_state["student_id"],
+                exam_date=exam_date,
+                daily_hours=float(daily_hours),
+                weak_subjects=weak_list or last_perf.get("weak_subjects") or None,
+                all_subjects=list(breakdown.keys()) or None,
+                subject_percentages={s: float(v["percentage"]) for s, v in breakdown.items()} or None,
+            )
+        else:
+            ok_plan, plan = _api_post(
+                "/study-plan/generate",
+                json_payload={
+                    "student_id": st.session_state["student_id"],
+                    "exam_date": exam_date.isoformat(),
+                    "daily_hours": float(daily_hours),
+                    "weak_subjects": weak_list,
+                },
+            )
+        if ok_plan:
             st.session_state["last_study_plan"] = plan
-            st.success(f"Validated study plan saved ({plan['total_days']} days, {plan['total_hours']}h total).")
+            st.success(f"Validated study plan generated ({plan['total_days']} days, {plan['total_hours']}h total).")
         else:
             st.error(f"Study plan generation failed: {plan}")
 
@@ -423,11 +466,24 @@ with tab_history:
         key="history_lookup_id",
     )
     if st.button("Load Session History"):
-        ok, hist = _api_get(
-            f"/sessions/{lookup_session}",
-            params={"student_id": st.session_state["student_id"]},
-        )
-        if ok:
+        if use_embedded:
+            ok_hist = True
+            hist = {
+                "student_id": st.session_state["student_id"],
+                "message_count": len(st.session_state["chat_messages"]),
+                "last_intent": (
+                    st.session_state["chat_messages"][-1].get("meta", {}).get("intent")
+                    if st.session_state["chat_messages"]
+                    else None
+                ),
+                "messages": st.session_state["chat_messages"],
+            }
+        else:
+            ok_hist, hist = _api_get(
+                f"/sessions/{lookup_session}",
+                params={"student_id": st.session_state["student_id"]},
+            )
+        if ok_hist:
             st.write(
                 f"**Student:** `{hist.get('student_id')}` | "
                 f"**Messages:** `{hist.get('message_count')}` | "
@@ -442,9 +498,18 @@ with tab_history:
     st.divider()
     st.subheader("MCP Server Tool Discovery")
     if st.button("Discover MCP Tools"):
-        ok, mcp_info = _api_get("/mcp/tools")
-        if ok and mcp_info.get("connected"):
-            st.success(f"Connected to FastMCP server ({mcp_info['tool_count']} tools discovered).")
+        if use_embedded:
+            ok_mcp, mcp_info = True, embedded_engine.get_embedded_mcp_tools()
+        else:
+            ok_mcp, mcp_info = _api_get("/mcp/tools")
+        if ok_mcp and mcp_info.get("connected"):
+            if mcp_info.get("mode") == "embedded_catalog":
+                st.success(
+                    f"FastMCP tool catalog loaded ({mcp_info['tool_count']} tools defined in mcp_server/server.py)."
+                )
+                st.caption("Connect to local FastAPI (`uv run uvicorn app.main:app`) for live STDIO invocation.")
+            else:
+                st.success(f"Connected to FastMCP server ({mcp_info['tool_count']} tools discovered).")
             st.json(mcp_info["tools"])
         else:
             st.error(f"MCP discovery issue: {mcp_info}")
